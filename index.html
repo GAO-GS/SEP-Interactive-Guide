@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEP 2027/28 Main Round Interactive Guide | EdUHK GAO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --eduhk-green: #006747;
+      --eduhk-green-dark: #0d5c3e;
+      --eduhk-green-soft: #e6f2ed;
+      --eduhk-orange: #f37021;
+      --eduhk-orange-dark: #d95d14;
+      --eduhk-orange-soft: #fff2ea;
+      --navy: #1e3a5f;
+      --navy-soft: #edf2f7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--eduhk-green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select { font-family: inherit; }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark.eduhk {
+      background: var(--eduhk-green);
+      color: #fff;
+      border-bottom: 3px solid var(--eduhk-orange);
+    }
+    .brand-mark.gao {
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--eduhk-orange);
+    }
+    .brand-text .en {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .brand-text .sub {
+      font-size: 11px;
+      color: var(--muted-light);
+      line-height: 1.2;
+    }
+    .deadline-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--eduhk-orange-soft), #fff8f2);
+      border: 1px solid #fdcba9;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #9a3412;
+      font-weight: 600;
+    }
+    .deadline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--eduhk-orange);
+      box-shadow: 0 0 0 4px rgba(243, 112, 33, 0.2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.75; }
+    }
+    .countdown-mono {
+      font-variant-numeric: tabular-nums;
+      background: #fff;
+      border: 1px solid #fed7aa;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #c2410c;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--eduhk-green) 0%, var(--eduhk-green-dark) 52%, var(--navy) 100%);
+      color: #fff;
+      padding: 36px 20px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 112, 33, 0.28) 0%, rgba(243, 112, 33, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-orange {
+      background: var(--eduhk-orange);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(243, 112, 33, 0.35);
+    }
+    .btn-orange:hover { background: var(--eduhk-orange-dark); }
+    .btn-green {
+      background: var(--eduhk-green);
+      color: #fff;
+    }
+    .btn-green:hover { background: var(--eduhk-green-dark); }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--navy-soft); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-card .num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card .lbl {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 4px;
+    }
+
+    /* Main Nav Tabs */
+    .nav-tabs-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 14px 16px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active {
+      color: var(--eduhk-green);
+      border-bottom-color: var(--eduhk-orange);
+    }
+    .tab-badge {
+      background: var(--eduhk-green-soft);
+      color: var(--eduhk-green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Container */
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+      flex: 1;
+    }
+    .view-panel { display: none; animation: fadeIn 0.25s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Journey Layout */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .rail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 84px;
+    }
+    .rail-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-light);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .reminder-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--navy-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .step-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-nav-btn:hover { background: var(--bg); }
+    .step-nav-btn.active {
+      background: var(--eduhk-green-soft);
+      border-color: #b7dfd0;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+    .step-nav-btn.active .step-num {
+      background: var(--eduhk-green);
+      color: #fff;
+    }
+    .step-meta .st-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .step-meta .st-sub {
+      font-size: 11px;
+      color: var(--muted-light);
+      margin-top: 2px;
+    }
+
+    /* Mobile Stepper */
+    .mobile-stepper {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .mobile-stepper::-webkit-scrollbar { display: none; }
+    .m-step-pill {
+      white-space: nowrap;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .m-step-pill.active {
+      background: var(--eduhk-green);
+      color: #fff;
+      border-color: var(--eduhk-green);
+    }
+
+    /* Content Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-panel { display: none; animation: fadeIn 0.2s ease; }
+    .step-panel.active { display: block; }
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .step-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--eduhk-orange-dark);
+      background: var(--eduhk-orange-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .step-header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Form Grid (Eligibility Self-Check) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--navy); }
+    .field select, .field input[type="number"] {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .field input[type="range"] { accent-color: var(--eduhk-green); cursor: pointer; }
+    .gpa-row { display: flex; align-items: center; gap: 12px; }
+    .gpa-value {
+      min-width: 54px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--eduhk-green);
+      background: var(--eduhk-green-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-banner {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .result-banner.eligible { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .result-banner.check { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .result-banner.verify { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .result-icon {
+      width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+      background: rgba(255,255,255,0.85); font-weight: 800;
+    }
+    .result-banner h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .result-banner p { font-size: 13px; opacity: 0.95; }
+
+    /* Region Cards */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--navy); color: var(--navy); }
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .region-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .region-card:hover { box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+    .region-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .region-name { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .region-count {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--eduhk-green-soft);
+      color: var(--eduhk-green);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .dest-list { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .new-tag {
+      display: inline-block;
+      background: var(--eduhk-orange-soft);
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    .region-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Visual Reminder Cards (Replaces Checkboxes) */
+    .reminder-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--eduhk-green-soft);
+      border: 1px solid #b7dfd0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--eduhk-green-dark);
+    }
+    .reminder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .reminder-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--eduhk-green);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .rc-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--eduhk-green-soft);
+      color: var(--eduhk-green);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rc-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+    .rc-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    /* Criteria & Timeline Cards */
+    .info-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .mini-card p { font-size: 13px; color: var(--muted); }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .tl-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--eduhk-green);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface);
+    }
+    .tl-card.orange { border-top-color: var(--eduhk-orange); }
+    .tl-card.navy { border-top-color: var(--navy); }
+    .tl-step { font-size: 11px; font-weight: 800; color: var(--muted-light); text-transform: uppercase; letter-spacing: 0.05em; }
+    .tl-card h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin: 6px 0; }
+    .tl-card p { font-size: 13px; color: var(--muted); }
+
+    /* Stages of SEP Sub-Tabs (Step 6) */
+    .stage-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .stage-tab-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-tab-btn:hover { border-color: var(--eduhk-green); color: var(--eduhk-green); }
+    .stage-tab-btn.active {
+      background: var(--eduhk-green);
+      color: #fff;
+      border-color: var(--eduhk-green);
+    }
+    .stage-panel { display: none; animation: fadeIn 0.2s ease; }
+    .stage-panel.active { display: block; }
+
+    .stage-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stage-action-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    .stage-action-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .stage-action-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-sem-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .sem-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sem-pill.sem1 { background: var(--eduhk-green-soft); color: var(--eduhk-green-dark); }
+    .sem-pill.sem2 { background: var(--navy-soft); color: var(--navy); }
+    .sem-pill.both { background: var(--eduhk-orange-soft); color: #9a3412; }
+    .stage-prep {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .stage-prep ul {
+      margin: 6px 0 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 4px 16px;
+    }
+
+    /* Withdrawal Reminder Callout */
+    .withdrawal-callout {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 100%);
+      border: 1.5px solid #fdba74;
+      border-left: 5px solid var(--eduhk-orange);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .withdrawal-callout-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .wc-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--eduhk-orange);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .withdrawal-callout h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #9a3412;
+    }
+    .withdrawal-callout p {
+      font-size: 13.5px;
+      color: #7c2d12;
+      line-height: 1.6;
+    }
+
+    .handbook-note {
+      margin-top: 16px;
+      background: var(--navy-soft);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Accordion */
+    .accordion { display: flex; flex-direction: column; gap: 8px; }
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .acc-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .acc-btn:hover { background: var(--bg); }
+    .acc-body {
+      display: none;
+      padding: 12px 16px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-chev { transform: rotate(180deg); }
+    .acc-chev { transition: transform 0.2s ease; }
+
+    /* Step Footer Navigation */
+    .step-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    /* Sessions Table/Cards */
+    .session-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .session-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .session-type {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .session-type.briefing { background: var(--eduhk-green-soft); color: var(--eduhk-green); }
+    .session-type.onsite { background: var(--eduhk-orange-soft); color: #c2410c; }
+    .session-type.oneonone { background: var(--navy-soft); color: var(--navy); }
+    .session-date { font-size: 16px; font-weight: 700; color: var(--navy); margin-top: 8px; }
+    .session-detail { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }
+
+    /* Funding Estimator */
+    .funding-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .faculty-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .fac-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fac-btn:hover { border-color: #94a3b8; }
+    .fac-btn.active {
+      border-color: var(--eduhk-green);
+      background: var(--eduhk-green-soft);
+    }
+    .fac-btn .f-code { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .fac-btn .f-amt { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .est-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--eduhk-green-dark) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .est-box .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+    .est-box .big { font-size: clamp(28px, 3vw, 38px); font-weight: 800; margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .est-row:last-of-type { border-bottom: none; }
+
+    /* Resources Grid */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .res-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .res-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: var(--eduhk-green-soft); color: var(--eduhk-green);
+    }
+    .res-card h4 { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .res-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* Tooltips */
+    .term-tip {
+      border-bottom: 1.5px dotted var(--eduhk-orange);
+      color: var(--navy);
+      font-weight: 600;
+      cursor: help;
+      position: relative;
+      display: inline-block;
+    }
+    .tooltip-popover {
+      position: fixed;
+      max-width: 280px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .tooltip-popover.show { opacity: 1; }
+
+    /* Floating Shortlist Button & Drawer */
+    .fab-shortlist {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 50;
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--eduhk-orange);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+    }
+    .fab-count {
+      background: var(--eduhk-orange);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      z-index: 60; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(380px, 100vw);
+      background: var(--surface);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-body { padding: 18px 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .drawer-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 26px 20px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
+    .footer a { color: #fdba74; font-weight: 600; }
+    .footer-contacts { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .journey-grid { grid-template-columns: 1fr; }
+      .rail-card { display: none; }
+      .mobile-stepper { display: flex; }
+      .funding-grid { grid-template-columns: 1fr; }
+      .timeline-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .form-grid, .info-grid-2, .faculty-pills { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .topbar-inner { justify-content: center; text-align: left; }
+      .deadline-pill { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Co-branded Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-badge">
+        <div class="brand-mark eduhk" aria-hidden="true">EdU</div>
+        <div class="brand-text">
+          <div class="en">The Education University of Hong Kong</div>
+          <div class="sub">香港教育大學 (EdUHK)</div>
+        </div>
+      </div>
+
+      <div class="deadline-pill" role="status" aria-live="polite">
+        <span class="deadline-dot" aria-hidden="true"></span>
+        <span>Main Round Deadline: 9:00 AM, 8 Jan 2027 (HKT)</span>
+        <span class="countdown-mono" id="countdownBadge">Loading...</span>
+      </div>
+
+      <div class="brand-badge">
+        <div class="brand-text" style="text-align:right;">
+          <div class="en">Global Affairs Office (GAO)</div>
+          <div class="sub">環球事務處</div>
+        </div>
+        <div class="brand-mark gao" aria-hidden="true">GAO</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">2027/28 Main Round Recruitment &bull; Now Open</div>
+        <h1>Student Exchange Programmes (SEP) Interactive Guide</h1>
+        <p>
+          Explore <strong>133 partner institutions</strong> across 7 regions and new partners in Asia and the Middle East. Follow the 6-step visual guide below to plan, shortlist, and prepare your application via
+          <span class="term-tip" style="color:#fff;border-bottom-color:#fdba74;" data-tip="GEMS (Global Engagement Management System) is EdUHK's online portal for submitting outbound Student Exchange Programme applications and accepting offers.">GEMS</span>.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-orange" onclick="switchTab('journey'); goToStep(1);">Start Eligibility Check</button>
+          <button class="btn btn-outline-light" onclick="switchTab('sessions');">View Preparatory Sessions</button>
+          <button class="btn btn-outline-light" onclick="switchTab('funding');">Estimate Funding</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="num">133</div>
+          <div class="lbl">Partner Institutions Worldwide</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">7</div>
+          <div class="lbl">Global Regions (Africa NEW!)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">Up to 5</div>
+          <div class="lbl">Preferred Host Choices</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">HK$35k</div>
+          <div class="lbl">Max Combined GLEF + FEHD</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Primary Tabs -->
+  <div class="nav-tabs-wrap">
+    <nav class="nav-tabs" aria-label="Main Navigation">
+      <button class="tab-btn active" data-tab="journey" onclick="switchTab('journey')">
+        6-Step Journey <span class="tab-badge" id="journeyBadge">Step 1/6</span>
+      </button>
+      <button class="tab-btn" data-tab="sessions" onclick="switchTab('sessions')">
+        Preparatory Sessions <span class="tab-badge">11</span>
+      </button>
+      <button class="tab-btn" data-tab="funding" onclick="switchTab('funding')">
+        Funding &amp; Subsidy
+      </button>
+      <button class="tab-btn" data-tab="resources" onclick="switchTab('resources')">
+        Useful Resources
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- TAB 1: 6-STEP JOURNEY -->
+    <section class="view-panel active" id="view-journey">
+      <!-- Mobile horizontal stepper -->
+      <div class="mobile-stepper" id="mobileStepper"></div>
+
+      <div class="journey-grid">
+        <!-- Desktop persistent vertical rail (No progress bar or percentages) -->
+        <aside class="rail-card" aria-label="Application Steps">
+          <div class="rail-title">
+            <span>6-Step Visual Guide</span>
+          </div>
+          <div class="reminder-note">
+            <strong>Reminder Only:</strong> This guide is for visual presentation. Submit your official application on <strong>GEMS</strong> via the EdUHK Portal.
+          </div>
+          <div class="step-nav-list" id="desktopStepper"></div>
+        </aside>
+
+        <!-- Step Panels -->
+        <div class="card">
+          <!-- STEP 1: ELIGIBILITY -->
+          <div class="step-panel active" id="step-1">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 1 of 6 &bull; Eligibility</span>
+                <h2>Check Eligibility &amp; Requirements</h2>
+                <p>Use this self-check to see if you meet the general SEP readiness guidelines before applying.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="eligYear">Current Study Year (Only full-time UG are eligible)</label>
+                <select id="eligYear" onchange="evaluateEligibility()">
+                  <option value="y1">Year 1</option>
+                  <option value="y2" selected>Year 2</option>
+                  <option value="y3">Year 3</option>
+                  <option value="y4">Year 4 or above</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="eligEng">English Proficiency</label>
+                <select id="eligEng" onchange="evaluateEligibility()">
+                  <option value="ielts_high" selected>IELTS 6.0+ / TOEFL iBT 67-80</option>
+                  <option value="ielts_mid">IELTS 5.5 / TOEFL iBT 51-66</option>
+                  <option value="other">Other</option>
+                  <option value="pending">Test Pending / Not Yet Taken</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="eligGpa">Cumulative GPA (Threshold &ge; 2.50)</label>
+                <div class="gpa-row">
+                  <input type="range" id="eligGpa" min="1.5" max="4.0" step="0.05" value="3.10" style="flex:1;" oninput="evaluateEligibility()" />
+                  <span class="gpa-value" id="eligGpaVal">3.10</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="eligStanding">Academic &amp; Disciplinary Standing</label>
+                <select id="eligStanding" onchange="evaluateEligibility()">
+                  <option value="good" selected>Good Standing (No unresolved issues / probation)</option>
+                  <option value="unsure">Unsure / Has pending issue</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="result-banner eligible" id="eligResult">
+              <div class="result-icon" id="eligIcon">✓</div>
+              <div>
+                <h3 id="eligTitle">Likely Eligible</h3>
+                <p id="eligMsg">You meet the general baseline requirements. Proceed to Step 2 to explore our 133 partner institutions and attend a GAO briefing.</p>
+              </div>
+            </div>
+
+            <p style="font-size:13.5px;color:var(--muted-light);margin-top:12px;">
+              *Note: This tool is for self-guidance only and does not represent an official admission decision. Specific host universities may set higher GPA or language requirements.
+            </p>
+
+            <div class="step-footer-nav">
+              <span></span>
+              <button class="btn btn-green" onclick="goToStep(2)">Next: Research Partners &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: RESEARCH PARTNERS -->
+          <div class="step-panel" id="step-2">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 2 of 6 &bull; Research</span>
+                <h2>Research Partner Universities &amp; Attend Briefings</h2>
+                <p>Browse <strong>133 partner institutions</strong> across 7 regions for 2027/28 Main Round. Pin up to <strong>5 preferred regions/destinations</strong> to your shortlist tray.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="toggleDrawer(true)">
+                Shortlist (<span id="step2ShortlistCount">0</span>/5)
+              </button>
+            </div>
+
+            <div class="filter-row" id="regionFilters">
+              <button class="chip active" data-filter="all" onclick="filterRegions('all')">All Regions (133)</button>
+              <button class="chip" data-filter="new" onclick="filterRegions('new')">New Destinations Only</button>
+              <button class="chip" data-filter="large" onclick="filterRegions('large')">30+ Institutions</button>
+            </div>
+
+            <div class="region-grid" id="regionGrid"></div>
+
+            <div class="step-footer-nav">
+              <button class="btn btn-outline" onclick="goToStep(1)">&larr; Step 1: Eligibility</button>
+              <button class="btn btn-green" onclick="goToStep(3)">Next: Checkpoints &amp; FAQs &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: CHECKPOINTS & FAQs (MOVED BEFORE GEMS APPLICATION) -->
+          <div class="step-panel" id="step-3">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 3 of 6 &bull; Checkpoints &amp; FAQs</span>
+                <h2>Checkpoints &amp; FAQs</h2>
+                <p>Review these important checkpoints before submitting your application on GEMS.</p>
+              </div>
+            </div>
+
+            <div class="info-grid-2">
+              <div class="mini-card">
+                <h4>1. Academic Merit (GPA)</h4>
+                <p>Cumulative GPA that meets host university's standards. Year 1 students' results will be released before the selection process in general.</p>
+              </div>
+              <div class="mini-card">
+                <h4>2. Check Before Submitting Application</h4>
+                <p>Upload the required documents (e.g. IELTS Certificate / Test Report Form, letter of endorsement from professor) (if required by host university / GAO).</p>
+              </div>
+              <div class="mini-card">
+                <h4>3. Personal Details</h4>
+                <p>Make sure your personal details are correct.</p>
+              </div>
+              <div class="mini-card">
+                <h4>4. Programme Compatibility</h4>
+                <p>Availability of relevant courses for <span class="term-tip" data-tip="Credit Transfer (CT) maps courses taken at the host university back to your EdUHK programme curriculum.">Block Credit Transfer (BCT)</span> and host institution prerequisites.</p>
+              </div>
+            </div>
+
+            <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:10px;">Frequently Asked Questions</h3>
+            <div class="accordion">
+              <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">
+                  <span>How will I receive my exchange allocation result?</span>
+                  <span class="acc-chev">▾</span>
+                </button>
+                <div class="acc-body">Official exchange allocation and offer notifications are sent to your <strong>EdUHK email account</strong> within 2 weeks. Check your inbox and spam folder regularly after the selection period.</div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-btn" onclick="toggleAcc(this)">
+                  <span>Can I change my preferred host universities after submitting?</span>
+                  <span class="acc-chev">▾</span>
+                </button>
+                <div class="acc-body">Changes are not permitted after the <strong>9:00 AM, 8 January 2027</strong> deadline. Please finalize your up to 5 choices carefully before submitting on GEMS.</div>
+              </div>
+            </div>
+
+            <div class="step-footer-nav">
+              <button class="btn btn-outline" onclick="goToStep(2)">&larr; Step 2: Research</button>
+              <button class="btn btn-green" onclick="goToStep(4)">Next: GEMS Application &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: GEMS APPLICATION (MOVED AFTER CHECKPOINTS & FAQs; NO CHECKBOXES) -->
+          <div class="step-panel" id="step-4">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 4 of 6 &bull; Apply Online</span>
+                <h2>Prepare Documents &amp; Apply Online via GEMS</h2>
+                <p>Submit your application on <span class="term-tip" data-tip="GEMS (Global Engagement Management System) is accessed via the EdUHK Portal under Student Services.">GEMS</span> before <strong>9:00 AM, 8 January 2027 (HKT)</strong>.</p>
+              </div>
+              <a class="btn btn-outline btn-sm" href="https://www.eduhk.hk/gao" target="_blank" rel="noopener">
+                User Manual &ndash; Student &nearr;
+              </a>
+            </div>
+
+            <div class="reminder-banner">
+              <span style="font-size:16px;line-height:1;">&#9432;</span>
+              <div>
+                <strong>Visual Reminder:</strong> Prepare the 5 items below before submitting your official application directly on <strong>GEMS via the EdUHK Portal</strong>.
+              </div>
+            </div>
+
+            <div class="reminder-list" id="gemsReminderList"></div>
+
+            <div class="step-footer-nav">
+              <button class="btn btn-outline" onclick="goToStep(3)">&larr; Step 3: Checkpoints &amp; FAQs</button>
+              <button class="btn btn-green" onclick="goToStep(5)">Next: Offer &amp; Nomination &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: OFFER & NOMINATION -->
+          <div class="step-panel" id="step-5">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 5 of 6 &bull; Acceptance</span>
+                <h2>Accept Offer &amp; Host University Nomination</h2>
+                <p>Receiving an EdUHK offer is the first milestone—complete these three actions promptly to secure your seat.</p>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="tl-card">
+                <div class="tl-step">Stage 5A</div>
+                <h4>Accept Offer on GEMS</h4>
+                <p>Log on to GEMS and formally accept your exchange offer before the designated acceptance deadline.</p>
+              </div>
+              <div class="tl-card orange">
+                <div class="tl-step">Stage 5B</div>
+                <h4>GAO Nomination to Host</h4>
+                <p>Once accepted, GAO officially nominates you to your host university. You will then receive instructions directly from the host institution.</p>
+              </div>
+              <div class="tl-card navy">
+                <div class="tl-step">Stage 5C</div>
+                <h4>Host Application &amp; Registration</h4>
+                <p>Complete the host institution's own online application, upload required supporting documents, and register for courses and accommodation (if available).</p>
+              </div>
+            </div>
+
+            <div class="step-footer-nav">
+              <button class="btn btn-outline" onclick="goToStep(4)">&larr; Step 4: GEMS Application</button>
+              <button class="btn btn-green" onclick="goToStep(6)">Next: Pre-departure &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 6: PRE-DEPARTURE & STAGES OF SEP -->
+          <div class="step-panel" id="step-6">
+            <div class="step-header">
+              <div>
+                <span class="step-kicker">Step 6 of 6 &bull; Pre-Departure &amp; Stages of SEP</span>
+                <h2>Stages of SEP: What Happens After You Accept?</h2>
+                <p>Once you accept the GAO offer on GEMS, explore the three stages below to stay on track before, during, and after your exchange.</p>
+              </div>
+            </div>
+
+            <!-- Interactive Stage Sub-Tabs -->
+            <div class="stage-tabs" role="tablist" aria-label="Stages of SEP">
+              <button class="stage-tab-btn active" data-stage="before" onclick="switchStage('before')">
+                1. Before You Go (6)
+              </button>
+              <button class="stage-tab-btn" data-stage="arrival" onclick="switchStage('arrival')">
+                2. Upon Arrival (2)
+              </button>
+              <button class="stage-tab-btn" data-stage="home" onclick="switchStage('home')">
+                3. Heading Home (4)
+              </button>
+            </div>
+
+            <!-- Stage 1: Before You Go -->
+            <div class="stage-panel active" id="stage-before">
+              <div class="stage-card-list">
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">1</span> Application to host institutions</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: Mar &ndash; Apr</span>
+                    <span class="sem-pill sem2">Semester II Exchange: Sep &ndash; Nov</span>
+                  </div>
+                  <div class="stage-prep">
+                    Upon receiving GAO&rsquo;s notification and instructional email, you should prepare and submit application documents to the host institutions / GAO (for institutions in Greater China Region). The host institutions will review your application and inform you of your application result.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">2</span> Attend Pre-departure Briefings</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: 1st: Mar &bull; 2nd: May &bull; 3rd: Jun</span>
+                    <span class="sem-pill sem2">Semester II Exchange: 1st: Oct &bull; 2nd: Nov &bull; 3rd: Dec</span>
+                  </div>
+                  <div class="stage-prep">
+                    You are required to attend three Pre-departure Briefings. The briefings will cover the application to host procedures, exchange subsidies and scholarships, Block Credit Transfer (BCT) arrangements, Insurance, and Pre and post-exchange submissions to GAO.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">3</span> Research on Visa application procedures (if needed), course selections, and other exchange preparations</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill both">Both Semesters: Before receiving the Acceptance Letter</span>
+                  </div>
+                  <div class="stage-prep">
+                    Students will have to apply for the visa on their own. While waiting for the application result, students are responsible for researching visa procedures and having the required personal documents ready in advance, e.g., passport, insurance, and financial proof in English. If financial proof is needed for visa application, please be reminded to change the language setting on your monthly bank statement to English in advance and to deposit sufficient funds into your bank account before retrieving the monthly bank statements.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">4</span> Receive Acceptance Letter from Host</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: May &ndash; July</span>
+                    <span class="sem-pill sem2">Semester II Exchange: Nov &ndash; Jan</span>
+                  </div>
+                  <div class="stage-prep">
+                    Save and upload the Acceptance Letter to <strong>GEMS &gt; Exchange Activities &gt; Acceptance Letter</strong>. Read and follow the arrival instructions by the host institutions.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">5</span> Submit visa applications</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill both">Both Semesters: After receiving the Acceptance Letter</span>
+                  </div>
+                  <div class="stage-prep">
+                    Acceptance letters are usually one of the required documents for visa applications. Once you receive the letter, you can submit it to kick start your visa application. Obtaining the visa from embassies or consulates takes at least a few months. Please plan in advance.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">6</span> Submit Pre-departure items to GAO</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: By late Aug</span>
+                    <span class="sem-pill sem2">Semester II Exchange: By late Dec</span>
+                  </div>
+                  <div class="stage-prep">
+                    Students are required to submit a list of Pre-departure items to GAO via <strong>GEMS &gt; Exchange Activities</strong>:
+                    <ul>
+                      <li>Undertaking form</li>
+                      <li>Acceptance Letter</li>
+                      <li>Student Visa / Residence Permit</li>
+                      <li>Extra Insurance Policy</li>
+                      <li>Block Credit Transfer (BCT) Application Form</li>
+                      <li>Flight Itinerary</li>
+                      <li>Pre-departure Survey</li>
+                    </ul>
+                    <div style="margin-top:8px;font-size:12.5px;color:var(--muted-light);">Please refer to GAO&rsquo;s email notice and the Pre-departure briefing for details.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2: Upon Arrival -->
+            <div class="stage-panel" id="stage-arrival">
+              <div class="stage-card-list">
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">1</span> Report to the host institution</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: Aug &ndash; Sep</span>
+                    <span class="sem-pill sem2">Semester II Exchange: Jan &ndash; Apr</span>
+                  </div>
+                  <div class="stage-prep">
+                    Attend the host institution's orientation and follow their instructions for upcoming semester arrangements.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">2</span> Submit your local contact, address, and a copy of the student ID card issued by the host institution to GAO</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill both">Both Semesters: Within two weeks of arrival</span>
+                  </div>
+                  <div class="stage-prep">
+                    Please submit the information on <strong>GEMS &gt; Exchange Activities &gt; Host Institution Enrollment Verification</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 3: Heading Home -->
+            <div class="stage-panel" id="stage-home">
+              <div class="stage-card-list">
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">1</span> Complete all the lessons and examinations at the host institutions</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: Nov &ndash; Dec</span>
+                    <span class="sem-pill sem2">Semester II Exchange: May &ndash; Jul</span>
+                  </div>
+                  <div class="stage-prep">
+                    Students are required to complete all the lessons and examinations at the host institutions. If the examination schedule overlaps with the coming semester at EdUHK, students are responsible for communicating with the host instructor for possible alternatives. The alternative arrangements are not guaranteed and subject to the host institution&rsquo;s decisions.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">2</span> Return to EdUHK to start your next semester on time</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: Jan</span>
+                    <span class="sem-pill sem2">Semester II Exchange: Sep</span>
+                  </div>
+                  <div class="stage-prep">
+                    Prior approval has to be sought from the programme office if students are not able to return on time to start the next semester at EdUHK.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">3</span> Submit Post-exchange items to GAO</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill sem1">Semester I Exchange: By late Jan or after returning to HK</span>
+                    <span class="sem-pill sem2">Semester II Exchange: By late Aug or after returning to HK</span>
+                  </div>
+                  <div class="stage-prep">
+                    Students are required to submit Post-exchange items, such as the SEP Report, Survey, BCT application, and GLEF reimbursement documents by the stipulated deadlines. Please refer to GAO&rsquo;s email notice and the Pre-departure briefing for details.
+                  </div>
+                </div>
+
+                <div class="stage-action-card">
+                  <div class="stage-action-top">
+                    <div class="stage-action-title"><span class="rc-badge">4</span> Be a SEP ambassador and help promote SEP opportunities to fellow students</div>
+                  </div>
+                  <div class="stage-sem-row">
+                    <span class="sem-pill both">Both Semesters: After returning to HK</span>
+                  </div>
+                  <div class="stage-prep">
+                    Be an advisor to provide advice and share your experience with future SEP participants. Assist in SEP promotion events, such as the Student Exchange Fair.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Standalone Withdrawal Procedures Reminder Card -->
+            <div class="withdrawal-callout" role="note" aria-label="Withdrawal Procedures Reminder">
+              <div class="withdrawal-callout-head">
+                <span class="wc-icon" aria-hidden="true">!</span>
+                <h3>Withdrawal Procedures Reminder</h3>
+              </div>
+              <p>
+                You should inform us. We would like to learn more about your difficulty and explore alternatives. Then we will contact your programme office and request a written confirmation of withdrawal. Lastly, we will send you an email to confirm your withdrawal with a link to a simple survey. You need to complete the survey in order to complete the withdrawal process.
+              </p>
+            </div>
+
+            <!-- SEP Handbook Note -->
+            <div class="handbook-note">
+              <span>
+                <strong>SEP Handbook:</strong> Please refer to the SEP Handbook for pre-departure reminders. You can visit the <strong>Download Area &gt; Outbound Students &gt; Student Login</strong> to view the SEP Handbook.
+              </span>
+              <a class="btn btn-outline btn-sm" href="https://www.eduhk.hk/gao" target="_blank" rel="noopener">Visit GAO Website &nearr;</a>
+            </div>
+
+            <div class="step-footer-nav">
+              <button class="btn btn-outline" onclick="goToStep(5)">&larr; Step 5: Offer &amp; Nomination</button>
+              <button class="btn btn-orange" onclick="switchTab('funding')">Check Funding &amp; Subsidies &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PREPARATORY SESSIONS -->
+    <section class="view-panel" id="view-sessions">
+      <div class="card">
+        <div class="step-header">
+          <div>
+            <span class="step-kicker">2027/28 Main Round Events</span>
+            <h2>Preparatory Sessions &amp; Consultation Schedule</h2>
+            <p>Join an Introductory Briefing, drop by an On-site Consultation, or visit GAO for a One-on-one session. Save events or export an <code>.ics</code> reminder.</p>
+          </div>
+        </div>
+
+        <div class="filter-row" id="sessionFilters">
+          <button class="chip active" onclick="filterSessions('all', this)">All Sessions (11)</button>
+          <button class="chip" onclick="filterSessions('briefing', this)">Introductory Briefing (3)</button>
+          <button class="chip" onclick="filterSessions('onsite', this)">On-site Consultation (2)</button>
+          <button class="chip" onclick="filterSessions('oneonone', this)">One-on-one Consultation (6)</button>
+        </div>
+
+        <div class="session-grid" id="sessionGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FUNDING & SUBSIDY -->
+    <section class="view-panel" id="view-funding">
+      <div class="card">
+        <div class="step-header">
+          <div>
+            <span class="step-kicker">Financial Assistance &bull; 2027/28 AY</span>
+            <h2>Funding &amp; Subsidy Estimator</h2>
+            <p>Select your Faculty to estimate potential combined support from <span class="term-tip" data-tip="GLEF (Global Learning Enhancement Fund) is an EdUHK subsidy supporting outbound learning activities, capped at HK$10,000.">GLEF</span> and Faculty Sponsorship.</p>
+          </div>
+        </div>
+
+        <div class="funding-grid">
+          <div>
+            <h3 style="font-size:15px;font-weight:700;color:var(--navy);">1. Select Your Faculty</h3>
+            <div class="faculty-pills" id="facultyPills">
+              <button class="fac-btn active" data-fac="FEHD" onclick="selectFaculty('FEHD')">
+                <div class="f-code">FEHD</div>
+                <div class="f-amt">Up to HK$25,000</div>
+              </button>
+              <button class="fac-btn" data-fac="FHM" onclick="selectFaculty('FHM')">
+                <div class="f-code">FHM</div>
+                <div class="f-amt">HK$5,500 &ndash; 20,000</div>
+              </button>
+              <button class="fac-btn" data-fac="FLASS" onclick="selectFaculty('FLASS')">
+                <div class="f-code">FLASS</div>
+                <div class="f-amt">HK$10,000</div>
+              </button>
+              <button class="fac-btn" data-fac="OTHER" onclick="selectFaculty('OTHER')">
+                <div class="f-code">Other / Check</div>
+                <div class="f-amt">Varies by unit</div>
+              </button>
+            </div>
+
+            <div class="mini-card" style="margin-top:16px;">
+              <h4>Also Explore: SAO Schemes</h4>
+              <p>Scholarships, Awards and Subsidy Schemes administered by the Student Affairs Office (SAO) may be available for eligible outbound students.</p>
+            </div>
+          </div>
+
+          <div class="est-box">
+            <div class="lbl">Estimated Potential Combined Cap</div>
+            <div class="big" id="estTotal">Up to HK$35,000</div>
+            <div class="est-row">
+              <span>Global Learning Enhancement Fund (GLEF)</span>
+              <strong>Max HK$10,000</strong>
+            </div>
+            <div class="est-row">
+              <span id="estFacLabel">Faculty Sponsorship (FEHD)</span>
+              <strong id="estFacAmt">Up to HK$25,000</strong>
+            </div>
+            <div class="est-row">
+              <span>SAO Scholarships &amp; Subsidy Schemes</span>
+              <strong>Additional</strong>
+            </div>
+            <p style="font-size:12px;opacity:0.84;margin-top:14px;">
+              Disclaimer: Figures are based on 2027/28 Main Round promotional information. Actual award amounts depend on eligibility, destination, duration, and available funding. Always verify with GAO and your Faculty.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: USEFUL RESOURCES -->
+    <section class="view-panel" id="view-resources">
+      <div class="card">
+        <div class="step-header">
+          <div>
+            <span class="step-kicker">Downloads &amp; Reference</span>
+            <h2>Useful Resources</h2>
+            <p>Quick-access links referenced in the 2027/28 Main Round promotion email. Official files are hosted on the GAO website and EdUHK Portal.</p>
+          </div>
+        </div>
+        <div class="res-grid" id="resourcesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Shortlist Button -->
+  <button class="fab-shortlist" onclick="toggleDrawer(true)" aria-label="Open Shortlist Tray">
+    <span>Shortlist Tray</span>
+    <span class="fab-count" id="fabCount">0/5</span>
+  </button>
+
+  <!-- Shortlist Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="shortlistDrawer" aria-label="Shortlisted Destinations">
+    <div class="drawer-head">
+      <div>
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">My Shortlist (<span id="drawerCount">0</span>/5)</h3>
+        <p style="font-size:12px;color:var(--muted-light);">Pin up to 5 preferred regions/destinations</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="toggleDrawer(false)">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;">
+      <button class="btn btn-outline btn-sm" style="flex:1;" onclick="clearShortlist()">Clear All</button>
+      <button class="btn btn-green btn-sm" style="flex:1;" onclick="toggleDrawer(false); switchTab('journey'); goToStep(4);">Go to GEMS</button>
+    </div>
+  </aside>
+
+  <!-- Tooltip Popover -->
+  <div class="tooltip-popover" id="tooltipPopover" role="tooltip"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">Global Affairs Office (GAO) &bull; The Education University of Hong Kong</strong>
+        <div style="font-size:12px;opacity:0.78;margin-top:2px;">Student Exchange Programmes (SEP) 2027/28 Main Round Interactive Guide</div>
+      </div>
+      <div class="footer-contacts">
+        <span>Room A-G/F-09</span>
+        <span>Email: <a href="mailto:outbound@eduhk.hk">outbound@eduhk.hk</a></span>
+        <span>Instagram: <a href="https://instagram.com/eduhk.outbound" target="_blank" rel="noopener">@eduhk.outbound</a></span>
+        <span>Tel: <a href="tel:+85229487654">(852) 2948 7654</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- DATA ---
+    const STEPS = [
+      { id: 1, title: "Check Eligibility", sub: "Self-check readiness" },
+      { id: 2, title: "Research Partners", sub: "133 institutions, 7 regions" },
+      { id: 3, title: "Checkpoints & FAQs", sub: "Double check before submission" },
+      { id: 4, title: "GEMS Application", sub: "Prepare docs & submit" },
+      { id: 5, title: "Offer & Nomination", sub: "Accept & host signup" },
+      { id: 6, title: "Pre-departure & Stages", sub: "Before, Arrival, Home" }
+    ];
+
+    const REGIONS = [
+      { id: "europe", name: "Europe", count: 47, isNew: false, desc: "Austria, Denmark, Finland, France, Germany, Greece, Ireland, Lithuania, Norway, Spain, Sweden, Switzerland, The Czech Republic, The Netherlands, Turkey, UK" },
+      { id: "asia", name: "Asia", count: 41, isNew: true, desc: "*Brunei, Japan, *Kazakhstan, Macau, China, Malaysia, *Oman, Republic of Korea, *Saudi Arabia, Singapore, Taiwan, China", newNote: "Includes NEW partners: Brunei, Kazakhstan, Oman, Saudi Arabia" },
+      { id: "mainland", name: "Chinese Mainland", count: 32, isNew: false, desc: "Chinese Mainland / Macau, China / Taiwan, China" },
+      { id: "na", name: "North America", count: 6, isNew: false, desc: "Canada, USA" },
+      { id: "oceania", name: "Oceania", count: 4, isNew: false, desc: "Australia" },
+      { id: "africa", name: "Africa", count: 2, isNew: true, desc: "*Egypt", newNote: "First time ever in Africa!" },
+      { id: "sa", name: "South America", count: 1, isNew: false, desc: "Mexico" }
+    ];
+
+    const GEMS_ITEMS = [
+      { num: 1, title: "Official Academic Transcript", desc: "Latest official copy showing Cumulative GPA." },
+      { num: 2, title: "Language Test Scores (IELTS / TOEFL)", desc: "IELTS / TOEFL / other or letter of endorsement if required by host." },
+      { num: 3, title: "Block Credit Transfer (BCT) Plan", desc: "Draft BCT plan aligned with your study plan at EdUHK." },
+      { num: 4, title: "Programme Coordinator Consultation Notes", desc: "Consult your Programme Leader / Coordinator about exchange period, EdUHK study plan, BCT for major, second major / restricted electives, etc." },
+      { num: 5, title: "Online Application Form and submission of documents in GEMS via Portal", desc: "Choose up to 5 preferred host institutions and submit before 9:00 AM, 8 Jan 2027." }
+    ];
+
+    const SESSIONS = [
+      { id: "s1", type: "briefing", label: "Introductory Briefing", date: "27 Nov 2026 (Fri)", time: "11:30 - 13:00", venue: "B2-LP-20 (face-to-face), Cantonese session", isoStart: "20261127T033000Z", isoEnd: "20261127T050000Z" },
+      { id: "s2", type: "briefing", label: "Introductory Briefing", date: "10 Dec 2026 (Thu)", time: "15:00 - 16:30", venue: "Zoom Session (passcode: 392794), English session", isoStart: "20261210T070000Z", isoEnd: "20261210T083000Z" },
+      { id: "s3", type: "briefing", label: "Introductory Briefing", date: "4 Jan 2027 (Mon)*", time: "11:30 - 13:00", venue: "D2-LP-14 (face-to-face), Cantonese / English session (*email listed 4 Jan 2026)", isoStart: "20270104T033000Z", isoEnd: "20270104T050000Z" },
+      { id: "s4", type: "onsite", label: "On-site Consultation", date: "7 Dec 2026 (Mon)", time: "12:00 - 14:00", venue: "Next to C-LP-02", isoStart: "20261207T040000Z", isoEnd: "20261207T060000Z" },
+      { id: "s5", type: "onsite", label: "On-site Consultation", date: "5 Jan 2027 (Tue)", time: "12:00 - 14:00", venue: "Next to C-LP-02", isoStart: "20270105T040000Z", isoEnd: "20270105T060000Z" },
+      { id: "s6", type: "oneonone", label: "One-on-one Consultation", date: "20 Nov 2026 (Fri)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20261120T070000Z", isoEnd: "20261120T090000Z" },
+      { id: "s7", type: "oneonone", label: "One-on-one Consultation", date: "27 Nov 2026 (Fri)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20261127T070000Z", isoEnd: "20261127T090000Z" },
+      { id: "s8", type: "oneonone", label: "One-on-one Consultation", date: "4 Dec 2026 (Fri)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20261204T070000Z", isoEnd: "20261204T090000Z" },
+      { id: "s9", type: "oneonone", label: "One-on-one Consultation", date: "11 Dec 2026 (Fri)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20261211T070000Z", isoEnd: "20261211T090000Z" },
+      { id: "s10", type: "oneonone", label: "One-on-one Consultation", date: "18 Dec 2026 (Fri)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20261218T070000Z", isoEnd: "20261218T090000Z" },
+      { id: "s11", type: "oneonone", label: "One-on-one Consultation", date: "5 Jan 2027 (Tue)", time: "15:00 - 17:00", venue: "GAO Office (A-G/F-09)", isoStart: "20270105T070000Z", isoEnd: "20270105T090000Z" }
+    ];
+
+    const RESOURCES = [
+      { title: "Application Guidelines", desc: "Official rules, timelines, and step-by-step submission policy for 2027/28 Main Round.", link: "https://www.eduhk.hk/gao" },
+      { title: "Explore the World: Information Talk", desc: "Pre-recorded online Exchange Region Information Talk by GAO.", link: "https://www.eduhk.hk/gao" },
+      { title: "List of Exchange Institutions", desc: "Browse all 133 partner institutions across 7 regions worldwide.", link: "https://www.eduhk.hk/gao" },
+      { title: "Student Exchange Gallery", desc: "Photos and highlights from past EdUHK outbound exchange students.", link: "https://www.eduhk.hk/gao" },
+      { title: "Exchange Institution Summary Table", desc: "Compare QS rankings, subject disciplines, and specific host requirements.", link: "https://www.eduhk.hk/gao" },
+      { title: "Exchange Returnees' Feedbacks", desc: "First-hand tips on courses, housing, budgets, and campus life from alumni.", link: "https://www.eduhk.hk/gao" }
+    ];
+
+    const FACULTY_MAP = {
+      FEHD: { label: "Faculty Sponsorship (FEHD)", amt: "Up to HK$25,000", total: "Up to HK$35,000" },
+      FHM: { label: "Faculty Sponsorship (FHM)", amt: "HK$5,500 – 20,000", total: "HK$15,500 – 30,000" },
+      FLASS: { label: "Faculty Sponsorship (FLASS)", amt: "HK$10,000", total: "Up to HK$20,000" },
+      OTHER: { label: "Faculty Sponsorship (Check Unit)", amt: "Varies by Faculty", total: "HK$10,000+ (GLEF cap)" }
+    };
+
+    // --- STATE (safe localStorage for shortlist & saved sessions) ---
+    let state = { shortlist: [], savedSessions: [] };
+    try {
+      const saved = JSON.parse(localStorage.getItem("eduhk_sep_2728_state") || "{}");
+      if (Array.isArray(saved.shortlist)) state.shortlist = saved.shortlist;
+      if (Array.isArray(saved.savedSessions)) state.savedSessions = saved.savedSessions;
+    } catch (e) {
+      // Fallback to in-memory state if storage is blocked
+    }
+
+    let currentStep = 1;
+    let currentRegionFilter = "all";
+    let currentSessionFilter = "all";
+
+    function saveState() {
+      try {
+        localStorage.setItem("eduhk_sep_2728_state", JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // --- COUNTDOWN ---
+    function updateCountdown() {
+      const deadline = new Date("2027-01-08T09:00:00+08:00").getTime();
+      const now = Date.now();
+      const diff = deadline - now;
+      const el = document.getElementById("countdownBadge");
+      if (diff <= 0) {
+        el.textContent = "Deadline Passed";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      el.textContent = `${d}d ${h}h ${m}m left`;
+    }
+
+    // --- TABS & STEPPER ---
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === `view-${tabId}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSteppers() {
+      const dWrap = document.getElementById("desktopStepper");
+      const mWrap = document.getElementById("mobileStepper");
+      dWrap.innerHTML = STEPS.map(s => `
+        <button class="step-nav-btn ${s.id === currentStep ? "active" : ""}" onclick="goToStep(${s.id})">
+          <span class="step-num">${s.id}</span>
+          <span class="step-meta">
+            <div class="st-label">${s.title}</div>
+            <div class="st-sub">${s.sub}</div>
+          </span>
+        </button>
+      `).join("");
+      mWrap.innerHTML = STEPS.map(s => `
+        <button class="m-step-pill ${s.id === currentStep ? "active" : ""}" onclick="goToStep(${s.id})">
+          ${s.id}. ${s.title}
+        </button>
+      `).join("");
+      document.getElementById("journeyBadge").textContent = `Step ${currentStep}/6`;
+    }
+
+    function goToStep(stepNum) {
+      currentStep = stepNum;
+      document.querySelectorAll(".step-panel").forEach(p => p.classList.toggle("active", p.id === `step-${stepNum}`));
+      renderSteppers();
+      if (window.innerWidth < 960) {
+        const card = document.querySelector(".card");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // --- STEP 1: ELIGIBILITY ---
+    function evaluateEligibility() {
+      const year = document.getElementById("eligYear").value;
+      const gpa = parseFloat(document.getElementById("eligGpa").value);
+      const eng = document.getElementById("eligEng").value;
+      const standing = document.getElementById("eligStanding").value;
+      document.getElementById("eligGpaVal").textContent = gpa.toFixed(2);
+
+      const box = document.getElementById("eligResult");
+      const icon = document.getElementById("eligIcon");
+      const title = document.getElementById("eligTitle");
+      const msg = document.getElementById("eligMsg");
+
+      box.classList.remove("eligible", "check", "verify");
+      if (standing !== "good" || gpa < 2.5) {
+        box.classList.add("verify");
+        icon.textContent = "!";
+        title.textContent = "Verify with GAO";
+        msg.textContent = standing !== "good"
+          ? "Good academic and disciplinary standing is required for outbound exchange. Please contact GAO (outbound@eduhk.hk) to clarify your situation."
+          : "Your Cumulative GPA is below the general threshold of 2.50. Please consult GAO or your Programme Coordinator for advice.";
+      } else if (year === "y1" || eng !== "ielts_high") {
+        box.classList.add("check");
+        icon.textContent = "?";
+        title.textContent = "Needs Endorsement / Check";
+        msg.textContent = year === "y1"
+          ? "Semester exchange is usually for Year 2 or above. Check with GAO regarding your eligibility timeline for 2027/28."
+          : "You meet the GPA threshold, but should confirm whether your host university requires official IELTS 6.0+ / TOEFL iBT 67-80 or accepts Professor endorsement.";
+      } else {
+        box.classList.add("eligible");
+        icon.textContent = "✓";
+        title.textContent = "Likely Eligible";
+        msg.textContent = "You meet the general baseline requirements! Proceed to Step 2 to explore our 133 partner institutions and pin up to 5 choices.";
+      }
+    }
+
+    // --- STEP 2: REGIONS & SHORTLIST ---
+    function filterRegions(f) {
+      currentRegionFilter = f;
+      document.querySelectorAll("#regionFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === f));
+      renderRegions();
+    }
+
+    function formatDest(text) {
+      return text.replace(/\*([A-Za-z\s]+)/g, (_, name) => `${name.trim()} <span class="new-tag">New</span>`);
+    }
+
+    function renderRegions() {
+      const list = REGIONS.filter(r => {
+        if (currentRegionFilter === "new") return r.isNew;
+        if (currentRegionFilter === "large") return r.count >= 30;
+        return true;
+      });
+      document.getElementById("regionGrid").innerHTML = list.map(r => {
+        const pinned = state.shortlist.includes(r.id);
+        return `
+          <div class="region-card">
+            <div>
+              <div class="region-top">
+                <div class="region-name">${r.name}</div>
+                <span class="region-count">${r.count} inst.</span>
+              </div>
+              <div class="dest-list" style="margin-top:8px;">${formatDest(r.desc)}</div>
+              ${r.newNote ? `<div style="font-size:11.5px;color:#c2410c;font-weight:600;margin-top:6px;">${r.newNote}</div>` : ""}
+            </div>
+            <div class="region-foot">
+              <span style="font-size:11.5px;color:var(--muted-light);">2027/28 Main Round</span>
+              <button class="btn ${pinned ? "btn-orange" : "btn-outline"} btn-sm" onclick="toggleShortlist('${r.id}')">
+                ${pinned ? "Pinned ★" : "+ Shortlist"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleShortlist(regionId) {
+      const idx = state.shortlist.indexOf(regionId);
+      if (idx > -1) {
+        state.shortlist.splice(idx, 1);
+        showToast("Removed from shortlist.");
+      } else {
+        if (state.shortlist.length >= 5) {
+          showToast("Shortlist full (max 5 choices). Remove one first.");
+          return;
+        }
+        state.shortlist.push(regionId);
+        showToast("Added to shortlist!");
+      }
+      saveState();
+      renderRegions();
+      renderShortlist();
+    }
+
+    function clearShortlist() {
+      state.shortlist = [];
+      saveState();
+      renderRegions();
+      renderShortlist();
+      showToast("Shortlist cleared.");
+    }
+
+    function renderShortlist() {
+      const count = state.shortlist.length;
+      document.getElementById("fabCount").textContent = `${count}/5`;
+      document.getElementById("drawerCount").textContent = count;
+      document.getElementById("step2ShortlistCount").textContent = count;
+      const body = document.getElementById("drawerBody");
+      if (count === 0) {
+        body.innerHTML = `<div style="text-align:center;color:var(--muted-light);font-size:13px;padding:30px 10px;">No regions pinned yet.<br/>Browse Step 2 to add up to 5 preferred destinations.</div>`;
+        return;
+      }
+      body.innerHTML = state.shortlist.map((id, i) => {
+        const r = REGIONS.find(x => x.id === id);
+        if (!r) return "";
+        return `
+          <div class="drawer-item">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--eduhk-orange-dark);">Preference #${i + 1}</div>
+              <div style="font-size:14px;font-weight:700;color:var(--navy);">${r.name} (${r.count})</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="toggleShortlist('${r.id}')">Remove</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("shortlistDrawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+
+    // --- STEP 4: GEMS REMINDER CARDS (NO CHECKBOXES) ---
+    function renderGemsReminders() {
+      const wrap = document.getElementById("gemsReminderList");
+      wrap.innerHTML = GEMS_ITEMS.map(it => `
+        <div class="reminder-card">
+          <div class="rc-badge">${it.num}</div>
+          <div>
+            <div class="rc-title">${it.title}</div>
+            <div class="rc-desc">${it.desc}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- STEP 6: STAGES OF SEP SUB-TABS ---
+    function switchStage(stageId) {
+      document.querySelectorAll(".stage-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.stage === stageId));
+      document.querySelectorAll(".stage-panel").forEach(p => p.classList.toggle("active", p.id === `stage-${stageId}`));
+    }
+
+    // --- ACCORDION ---
+    function toggleAcc(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    // --- SESSIONS ---
+    function filterSessions(type, el) {
+      currentSessionFilter = type;
+      document.querySelectorAll("#sessionFilters .chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderSessions();
+    }
+
+    function renderSessions() {
+      const list = SESSIONS.filter(s => currentSessionFilter === "all" || s.type === currentSessionFilter);
+      document.getElementById("sessionGrid").innerHTML = list.map(s => {
+        const saved = state.savedSessions.includes(s.id);
+        return `
+          <div class="session-card">
+            <div>
+              <span class="session-type ${s.type}">${s.label}</span>
+              <div class="session-date">${s.date}</div>
+              <div class="session-detail">Time: <strong>${s.time}</strong></div>
+              <div class="session-detail">Venue: ${s.venue}</div>
+            </div>
+            <div style="display:flex;gap:8px;padding-top:10px;border-top:1px dashed var(--border);">
+              <button class="btn ${saved ? "btn-green" : "btn-outline"} btn-sm" style="flex:1;" onclick="toggleSaveSession('${s.id}')">
+                ${saved ? "Saved ✓" : "Save"}
+              </button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="downloadICS('${s.id}')">
+                .ICS Reminder
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSaveSession(id) {
+      const idx = state.savedSessions.indexOf(id);
+      if (idx > -1) {
+        state.savedSessions.splice(idx, 1);
+        showToast("Session removed from saved list.");
+      } else {
+        state.savedSessions.push(id);
+        showToast("Session saved!");
+      }
+      saveState();
+      renderSessions();
+    }
+
+    function downloadICS(id) {
+      const s = SESSIONS.find(x => x.id === id);
+      if (!s) return;
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//EdUHK GAO//SEP 2027/28 Guide//EN",
+        "BEGIN:VEVENT",
+        `UID:${s.id}@eduhk.hk`,
+        `DTSTART:${s.isoStart}`,
+        `DTEND:${s.isoEnd}`,
+        `SUMMARY:EdUHK SEP - ${s.label}`,
+        `LOCATION:${s.venue}`,
+        "DESCRIPTION:Student Exchange Programmes (SEP) 2027/28 Main Round",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `EdUHK_SEP_${s.id}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Calendar reminder downloaded!");
+    }
+
+    // --- FUNDING ---
+    function selectFaculty(fac) {
+      document.querySelectorAll("#facultyPills .fac-btn").forEach(b => b.classList.toggle("active", b.dataset.fac === fac));
+      const d = FACULTY_MAP[fac];
+      document.getElementById("estFacLabel").textContent = d.label;
+      document.getElementById("estFacAmt").textContent = d.amt;
+      document.getElementById("estTotal").textContent = d.total;
+    }
+
+    // --- RESOURCES ---
+    function renderResources() {
+      document.getElementById("resourcesGrid").innerHTML = RESOURCES.map(r => `
+        <div class="res-card">
+          <div class="res-icon">↗</div>
+          <h4>${r.title}</h4>
+          <p>${r.desc}</p>
+          <a href="${r.link}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:auto;">Open via GAO &nearr;</a>
+        </div>
+      `).join("");
+    }
+
+    // --- TOOLTIPS ---
+    const tipEl = document.getElementById("tooltipPopover");
+    document.addEventListener("mouseover", e => {
+      const target = e.target.closest(".term-tip");
+      if (!target) return;
+      tipEl.textContent = target.dataset.tip;
+      const rect = target.getBoundingClientRect();
+      tipEl.style.left = Math.min(window.innerWidth - 300, Math.max(12, rect.left)) + "px";
+      tipEl.style.top = (rect.bottom + 8) + "px";
+      tipEl.classList.add("show");
+    });
+    document.addEventListener("mouseout", e => {
+      if (e.target.closest(".term-tip")) tipEl.classList.remove("show");
+    });
+
+    // --- INIT ---
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+    renderSteppers();
+    evaluateEligibility();
+    renderRegions();
+    renderShortlist();
+    renderGemsReminders();
+    renderSessions();
+    renderResources();
+  </script>
+</body>
+</html>
