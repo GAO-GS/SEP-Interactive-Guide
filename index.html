@@ -1106,8 +1106,26 @@
     @media (max-width: 640px) {
       .form-grid, .info-grid-2, .faculty-pills { grid-template-columns: 1fr; }
       .card { padding: 18px; }
-      .topbar-inner { justify-content: center; text-align: left; }
-      .deadline-pill { width: 100%; justify-content: center; }
+      .topbar { position: static; }
+      .topbar-inner {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .topbar .brand-text,
+      .topbar .brand-badge:last-child { display: none; }
+      .topbar .brand-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .deadline-pill {
+        width: auto;
+        padding: 5px 10px;
+        font-size: 11px;
+        gap: 6px;
+      }
     }
   </style>
 </head>
